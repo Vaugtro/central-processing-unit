@@ -1,0 +1,53 @@
+# --- INICIALIZAÇÃO ---
+0;i;movi r0, 0       # R0 será o nosso Acumulador = 0
+3;i;movi r1, d6      # R1 é o Ponteiro para o Vetor A (0xD6)
+6;i;movi r2, ea      # R2 é o Ponteiro para o Vetor B (0xEA)
+9;i;movi r3, a       # R3 é o Contador do loop = 10 (0x0A)
+c;i;movi r4, 0       # R4 é a Constante 0 para usar no CMP
+
+# --- INÍCIO DO LOOP --- (Endereço 0x0F)
+f;i;ldr r5, r1       # Lê A[i] (no endereço apontado por R1) para R5
+11;i;ldr r6, r2      # Lê B[i] (no endereço apontado por R2) para R6
+13;i;mul r5, r6      # Multiplica A[i] * B[i], salva em R5
+15;i;add r0, r5      # Soma o resultado no Acumulador (R0)
+
+17;i;addi r1, 2      # Avança ponteiro A em 2 bytes (pois são 16 bits)
+1a;i;addi r2, 2      # Avança ponteiro B em 2 bytes (pois são 16 bits)
+
+1d;i;subi r3, 1      # Decrementa 1 do nosso contador
+20;i;cmp r3, r4      # Compara se o contador chegou a 0
+22;i;jg f            # Se Contador > 0 (Greater), Pula de volta para 0x0F
+
+# --- FIM DO PROGRAMA ---
+25;i;st r0, fe       # Armazena os 16 bits do Acumulador final nos endereços FE e FF
+28;i;hlt             # Para o simulador
+
+# ==========================================
+# ÁREA DE DADOS (MEMÓRIA)
+# ==========================================
+
+# Vetor A (10 valores de 16 bits) - Endereços: D6 a E9
+# Preenchido com o valor '1' para teste
+d6;d;1
+d8;d;1
+da;d;1
+dc;d;1
+de;d;1
+e0;d;1
+e2;d;1
+e4;d;1
+e6;d;1
+e8;d;1
+
+# Vetor B (10 valores de 16 bits) - Endereços: EA a FD
+# Preenchido com o valor '2' para teste
+ea;d;2
+ec;d;2
+ee;d;2
+f0;d;2
+f2;d;2
+f4;d;2
+f6;d;2
+f8;d;2
+fa;d;2
+fc;d;2

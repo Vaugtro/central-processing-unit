@@ -1,0 +1,48 @@
+# --- INICIALIZAÇÃO ---
+00;i;movi r0, 0       # R0 será o nosso Contador de Valores > 0x20
+03;i;movi r1, d8      # R1 é o Ponteiro para o Vetor (inicia em 0xD8)
+06;i;movi r2, 20      # R2 é o nosso valor de corte (0x20)
+09;i;movi r3, 13      # R3 é o Limite do Loop = 19 elementos (0x13 em hexa)
+0c;i;movi r4, 0       # R4 é a Constante 0 (para verificar o fim do loop)
+
+# --- INÍCIO DO LOOP --- (Endereço 0x0F)
+0f;i;ldr r5, r1       # Lê o valor atual do vetor apontado por R1 e guarda em R5
+11;i;cmp r5, r2       # Compara o valor lido (R5) com 0x20 (R2)
+13;i;jle 19           # Se for Menor ou Igual (L ou E), PULA o incremento para 0x19
+16;i;addi r0, 1       # Se for Maior (G), cai aqui e incrementa o nosso contador!
+
+# --- ATUALIZAÇÃO DO LOOP --- (Endereço 0x19)
+19;i;addi r1, 2       # Avança o ponteiro do vetor em 2 bytes (16 bits)
+1c;i;subi r3, 1       # Decrementa 1 do nosso contador de iterações
+1f;i;cmp r3, r4       # Compara se ainda faltam elementos (R3 > 0)
+21;i;jg f             # Se R3 > 0, pula de volta para o início do loop (0x0F)
+
+# --- FIM DO PROGRAMA ---
+24;i;st r0, fe        # Armazena o total de encontrados nos endereços FE e FF
+27;i;hlt              # Para o simulador
+
+# ==========================================
+# ÁREA DE DADOS (MEMÓRIA)
+# ==========================================
+# 19 Valores de 16 bits (0xD8 a 0xFD)
+# Coloquei 9 valores que são maiores que 0x20 (32 em decimal)
+
+d8;d;10  # 0x10 <= 0x20
+da;d;21  # 0x21 >  0x20 (CONTA 1)
+dc;d;05  # 0x05 <= 0x20
+de;d;50  # 0x50 >  0x20 (CONTA 2)
+e0;d;1f  # 0x1F <= 0x20
+e2;d;30  # 0x30 >  0x20 (CONTA 3)
+e4;d;20  # 0x20 == 0x20 (NÃO CONTA, é igual)
+e6;d;45  # 0x45 >  0x20 (CONTA 4)
+e8;d;00  # 0x00 <= 0x20
+ea;d;22  # 0x22 >  0x20 (CONTA 5)
+ec;d;15  # 0x15 <= 0x20
+ee;d;10  # 0x10 <= 0x20
+f0;d;99  # 0x99 >  0x20 (CONTA 6)
+f2;d;01  # 0x01 <= 0x20
+f4;d;2a  # 0x2A >  0x20 (CONTA 7)
+f6;d;08  # 0x08 <= 0x20
+f8;d;2b  # 0x2B >  0x20 (CONTA 8)
+fa;d;10  # 0x10 <= 0x20
+fc;d;35  # 0x35 >  0x20 (CONTA 9)

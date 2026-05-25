@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "(gdb) Rodar Simulador",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/simulador",
+            // Passa o caminho do arquivo de teste como argumento (argv[1])
+            "args": ["${workspaceFolder}/programas/5-exercicio.txt", "100"], // O segundo argumento é o delay em ms
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "preLaunchTask": "Compilar Simulador", // Deve ser igual ao "label" no tasks.json
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}
